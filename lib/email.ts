@@ -13,7 +13,7 @@ export async function sendNotification(subject: string, text: string) {
       from: process.env.NOTIFICATION_FROM || "Finfluence Network <notifications@finfluencenetwork.com>",
       to: [to],
       subject,
-      text,
+      ...(text.trim().startsWith("<") ? { html: text } : { text }),
     }),
   });
 }

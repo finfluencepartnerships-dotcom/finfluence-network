@@ -1,26 +1,14 @@
-import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 
-export default function HomePage() {
-  return (
-    <>
-      <section className="hero">
-        <div className="container">
-          <span className="eyebrow">Finance meets influence</span>
-          <h1>Build trust.<br />Create impact.</h1>
-          <p>Finfluence Network connects credible finance creators with brands ready to create meaningful, measurable campaigns.</p>
-          <div className="hero-actions">
-            <Link className="button dark" href="/brands">Start a campaign</Link>
-            <Link className="button outline" href="/creators">Join the network</Link>
-          </div>
-        </div>
-      </section>
-      <section className="section">
-        <div className="container grid-3">
-          <article><span className="eyebrow">01</span><h2>Creator-led</h2><p>Work with trusted voices who know how to communicate finance clearly.</p></article>
-          <article><span className="eyebrow">02</span><h2>Brand-focused</h2><p>Campaigns designed around your audience, objectives and commercial goals.</p></article>
-          <article><span className="eyebrow">03</span><h2>Results-driven</h2><p>Transparent planning, activation and reporting from one dedicated team.</p></article>
-        </div>
-      </section>
-    </>
-  );
+const services=[["01","Influencer Marketing","Connect with finance creators whose audience and content align with your brand."],["02","Creator Campaigns","Plan and coordinate creator-led campaigns across relevant digital platforms."],["03","Brand Partnerships","Build meaningful collaborations between financial brands and digital voices."],["04","Campaign Management","Coordinate deliverables, timelines and reporting with clarity."]];
+const industries=["Stock Market & Investing","Cryptocurrency & Web3","Forex & Trading","Fintech Platforms","Financial Education","Financial Technology"];
+
+export default function Home() {
+  return <>
+    <section className="hero"><div className="container"><div className="hero-grid"><div><span className="eyebrow">FINANCE CREATOR NETWORK · INDIA</span><h1>Influence that moves <em>finance</em> forward.</h1><p className="lead">We connect ambitious finance brands with the creators shaping tomorrow’s financial conversations.</p><div className="actions"><a className="button dark" href="/brands">Partner with us <ArrowUpRight size={15}/></a><a className="button light" href="/creators">Join our creator network</a></div></div><aside className="hero-aside"><p>“The right voice can make a complex idea matter to the right audience.”</p><small>Strategic creator partnerships for the evolving financial industry.</small></aside></div><div className="hero-bottom"><span>STRATEGY · INFLUENCE · GROWTH</span><span>BUILT FOR FINANCE & FINTECH</span></div></div></section>
+    <section className="section white"><div className="container"><div className="section-head"><div><span className="eyebrow">WHO WE ARE</span><h2>Connecting brands.<br/>Empowering creators.</h2></div><p className="section-intro">Finfluence Network is a finance-focused influencer marketing network built to bring brands and relevant digital creators together.</p></div><div className="intro-grid"><div className="intro-copy">We believe meaningful influence begins with relevance, trust and thoughtful collaboration.</div><p className="intro-detail">From creator discovery to campaign coordination, we help businesses approach creator marketing with a clear strategy and a focused understanding of financial audiences.</p></div></div></section>
+    <section className="section"><div className="container"><div className="section-head"><div><span className="eyebrow">WHAT WE DO</span><h2>Built around better<br/>collaborations.</h2></div><p className="section-intro">A focused set of services to help brands plan and execute creator-led marketing.</p></div><div className="services-grid">{services.map(([n,t,d])=><article className="service" key={n}><span className="service-num">{n} / SERVICE</span><h3>{t}</h3><p>{d}</p></article>)}</div></div></section>
+    <section className="section white"><div className="container"><div className="section-head"><div><span className="eyebrow">OUR INDUSTRIES</span><h2>Focused on the<br/>financial ecosystem.</h2></div><p className="section-intro">We work across categories where clear communication and audience relevance matter.</p></div><div className="industry-list">{industries.map((x,i)=><div className="industry" key={x}>{x}<span>0{i+1}</span></div>)}</div></div></section>
+    <section className="section"><div className="container"><div className="split-cta"><div><span className="eyebrow">LET’S WORK TOGETHER</span><h2>Make your next<br/>campaign count.</h2><p>Whether you are a brand exploring creator marketing or a creator looking for relevant collaborations, let’s start a conversation.</p></div><div><a className="button" href="/brands">Start a brand campaign <ArrowUpRight size={15}/></a><br/><a className="button light" style={{marginTop:12,borderColor:"#59615b",color:"white"}} href="/creators">Apply as a creator</a></div></div></div></section>
+  </>;
 }

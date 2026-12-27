@@ -8,3 +8,5 @@ export function createServerClient(): SupabaseClient {
     auth: { persistSession: false, autoRefreshToken: false },
   });
 }
+
+export const supabaseAdmin = createServerClient;

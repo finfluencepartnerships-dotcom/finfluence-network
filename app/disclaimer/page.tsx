@@ -1,2 +1,1 @@
-import LegalPage from "../privacy/LegalPage";
-export default function DisclaimerPage() { return <LegalPage title="Disclaimer" />; }
+export default function Disclaimer(){return <section className="page-hero"><div className="container"><span className="eyebrow">LEGAL</span><h1>Disclaimer</h1><p>Finfluence Network provides influencer marketing and creator partnership services. Nothing on this website should be interpreted as investment advice, a recommendation to trade or a promise of financial returns. Campaigns involving regulated financial products must undergo appropriate compliance review.</p></div></section>}

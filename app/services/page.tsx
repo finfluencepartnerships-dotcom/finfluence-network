@@ -1,12 +1,2 @@
-export default function ServicesPage() {
-  return (
-    <>
-      <section className="page-hero"><div className="container"><span className="eyebrow">Services</span><h1>Campaigns that connect.</h1><p>End-to-end influencer marketing for finance, fintech and professional services brands.</p></div></section>
-      <section className="content-section"><div className="container service-grid">
-        <article className="service-card"><span className="eyebrow">01</span><h2>Strategy</h2><p>Audience research, creator selection, campaign architecture and platform planning.</p></article>
-        <article className="service-card"><span className="eyebrow">02</span><h2>Activation</h2><p>Creator briefing, content coordination, approvals and campaign delivery.</p></article>
-        <article className="service-card"><span className="eyebrow">03</span><h2>Reporting</h2><p>Performance monitoring, verified results and actionable post-campaign insights.</p></article>
-      </div></section>
-    </>
-  );
-}
+const items=[["Influencer Marketing","Creator discovery and campaign planning based on brand objectives, audience relevance and platform fit."],["Creator Campaign Management","Structured coordination of creator communication, deliverables, timelines and campaign requirements."],["Brand Partnerships","A thoughtful connection point for finance brands and creators seeking relevant collaboration opportunities."],["Campaign Strategy & Execution","Support with campaign briefs, creator shortlists, coordination and post-campaign reporting."]];
+export default function Services(){return <><section className="page-hero"><div className="container"><span className="eyebrow">OUR SERVICES</span><h1>Creator marketing, with a clearer point of view.</h1><p>Focused services for brands building relationships with financial audiences through digital creators.</p></div></section><section className="section"><div className="container">{items.map(([t,d],i)=><div className="value-row" key={t}><div><span>0{i+1} / </span>{t}<p style={{font:"13px DM Sans",color:"#707770",maxWidth:650,lineHeight:1.7}}>{d}</p></div><span>FINFLUENCE</span></div>)}</div></section></>}

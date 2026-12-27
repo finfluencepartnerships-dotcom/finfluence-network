@@ -1,2 +1,1 @@
-import LegalPage from "./LegalPage";
-export default function PrivacyPage() { return <LegalPage title="Privacy Policy" />; }
+export default function Privacy(){return <section className="page-hero"><div className="container"><span className="eyebrow">LEGAL</span><h1>Privacy policy</h1><p>We use information submitted through this website to respond to inquiries, review creator applications and manage business communications. Before launch, replace this starter text with a legally reviewed policy describing your actual data practices, retention periods, processors and user rights.</p></div></section>}

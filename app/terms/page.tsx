@@ -1,2 +1,1 @@
-import LegalPage from "../privacy/LegalPage";
-export default function TermsPage() { return <LegalPage title="Terms of Use" />; }
+export default function Terms(){return <section className="page-hero"><div className="container"><span className="eyebrow">LEGAL</span><h1>Terms & conditions</h1><p>Website content is provided for general business information. Submitting an inquiry or creator application does not create a contract, guarantee acceptance or guarantee campaign work. Replace this starter text with terms reviewed for your business and jurisdiction before launch.</p></div></section>}

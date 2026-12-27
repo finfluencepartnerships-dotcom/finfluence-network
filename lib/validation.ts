@@ -23,6 +23,8 @@ export const creatorApplicationSchema = z.object({
   collaboration_details: optionalText,
 });
 
+export const creatorSchema = creatorApplicationSchema;
+
 export const brandInquirySchema = z.object({
   company_name: z.string().trim().min(2).max(160),
   contact_person: z.string().trim().min(2).max(120),
