@@ -1,22 +1,32 @@
 import { NextResponse } from "next/server";
-import { brandInquirySchema } from "@/lib/validation";
+import { brandInquirySchema, getValidationErrorMessage } from "@/lib/validation";
 import { supabaseAdmin } from "@/lib/supabase/server";
-import { sendNotification } from "@/lib/email";
+import { formatNotification, sendNotification } from "@/lib/email";
 
 export async function POST(req: Request) {
+  let body: unknown;
   try {
-    const parsed = brandInquirySchema.safeParse(await req.json());
-    if (!parsed.success) return NextResponse.json({ error: "Please check the required fields." }, { status: 400 });
+    body = await req.json();
+  } catch {
+    return NextResponse.json({ error: "Please submit a valid form response." }, { status: 400 });
+  }
+
+  const parsed = brandInquirySchema.safeParse(body);
+  if (!parsed.success) {
+    return NextResponse.json({ error: getValidationErrorMessage(parsed.error) }, { status: 400 });
+  }
+
+  try {
     const supabase = supabaseAdmin();
     const { data, error } = await supabase.from("brand_inquiries").insert(parsed.data).select("id").single();
     if (error) throw error;
-    await sendNotification("New brand inquiry — Finfluence Network",
-      `<h2>New brand inquiry</h2><p>Company: ${escapeHtml(parsed.data.company_name)}</p><p>Contact: ${escapeHtml(parsed.data.contact_person)}</p><p>Email: ${escapeHtml(parsed.data.email)}</p><p>Phone: ${escapeHtml(parsed.data.phone)}</p>`);
+    await sendNotification(
+      "New brand inquiry — Finfluence Network",
+      formatNotification("New brand inquiry", parsed.data),
+    );
     return NextResponse.json({ success: true, reference: data.id });
   } catch (e) {
-    console.error(e);
+    console.error("Brand inquiry could not be stored:", e instanceof Error ? e.message : "Unknown error");
     return NextResponse.json({ error: "Submission could not be completed. Please try again or contact us on WhatsApp." }, { status: 500 });
   }
 }
-
-function escapeHtml(value: string) { return value.replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]!)); }

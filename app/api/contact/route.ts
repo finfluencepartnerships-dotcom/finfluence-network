@@ -1,22 +1,32 @@
 import { NextResponse } from "next/server";
-import { contactSchema } from "@/lib/validation";
+import { contactSchema, getValidationErrorMessage } from "@/lib/validation";
 import { supabaseAdmin } from "@/lib/supabase/server";
-import { sendNotification } from "@/lib/email";
+import { formatNotification, sendNotification } from "@/lib/email";
 
 export async function POST(req: Request) {
+  let body: unknown;
   try {
-    const parsed = contactSchema.safeParse(await req.json());
-    if (!parsed.success) return NextResponse.json({ error: "Please check the required fields." }, { status: 400 });
+    body = await req.json();
+  } catch {
+    return NextResponse.json({ error: "Please submit a valid form response." }, { status: 400 });
+  }
+
+  const parsed = contactSchema.safeParse(body);
+  if (!parsed.success) {
+    return NextResponse.json({ error: getValidationErrorMessage(parsed.error) }, { status: 400 });
+  }
+
+  try {
     const supabase = supabaseAdmin();
     const { error } = await supabase.from("contact_messages").insert(parsed.data);
     if (error) throw error;
-    await sendNotification("New website message — Finfluence Network",
-      `<h2>${safe(parsed.data.subject)}</h2><p>From: ${safe(parsed.data.name)} (${safe(parsed.data.email)})</p><p>${safe(parsed.data.message)}</p>`);
+    await sendNotification(
+      "New website message — Finfluence Network",
+      formatNotification("New website message", parsed.data),
+    );
     return NextResponse.json({ success: true });
   } catch (e) {
-    console.error(e);
+    console.error("Contact message could not be stored:", e instanceof Error ? e.message : "Unknown error");
     return NextResponse.json({ error: "Message could not be sent. Please try again." }, { status: 500 });
   }
 }
-
-function safe(v: string) { return v.replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]!)); }

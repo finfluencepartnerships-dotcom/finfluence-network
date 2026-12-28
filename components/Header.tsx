@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
+import Link from "next/link";
 import Mark from "./Mark";
 
 const links = [
@@ -18,13 +19,19 @@ export default function Header() {
     <header className="header">
       <div className="container nav">
         <Mark />
-        <nav className={open ? "nav-links show" : "nav-links"}>
+        <nav id="primary-navigation" aria-label="Main navigation" className={open ? "nav-links show" : "nav-links"}>
           {links.map(([label, href]) => (
-            <a key={href} href={href} onClick={() => setOpen(false)}>{label}</a>
+            <Link key={href} href={href} onClick={() => setOpen(false)}>{label}</Link>
           ))}
         </nav>
-        <a className="nav-action" href="/brands">Start a campaign <ArrowUpRight size={15} /></a>
-        <button className="menu-toggle" onClick={() => setOpen(!open)} aria-label="Toggle navigation">
+        <Link className="nav-action" href="/brands">Start a campaign <ArrowUpRight size={15} /></Link>
+        <button
+          className="menu-toggle"
+          onClick={() => setOpen(!open)}
+          aria-label={open ? "Close navigation" : "Open navigation"}
+          aria-controls="primary-navigation"
+          aria-expanded={open}
+        >
           {open ? <X /> : <Menu />}
         </button>
       </div>
