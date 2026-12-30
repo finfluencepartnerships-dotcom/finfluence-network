@@ -5,6 +5,10 @@ const optionalUrl = z.union([
   z.literal(""),
   z.string().trim().url().max(500).refine((value) => /^https?:\/\//i.test(value)),
 ]).optional();
+const optionalSocialUrl = z.preprocess(
+  (value) => value === undefined || (typeof value === "string" && value.trim() === "") ? undefined : value,
+  optionalUrl,
+);
 const optionalNumber = z.preprocess(
   (value) => value === undefined || value === "" ? 0 : typeof value === "string" ? Number(value) : value,
   z.number().int().min(0).max(10_000_000_000),
@@ -14,9 +18,9 @@ export const creatorApplicationSchema = z.object({
   full_name: z.string().trim().min(2).max(120),
   email: z.string().trim().email().max(254),
   phone: z.string().trim().min(6).max(30),
-  instagram_url: optionalUrl,
-  youtube_url: optionalUrl,
-  telegram_url: optionalUrl,
+  instagram_url: optionalSocialUrl,
+  youtube_url: optionalSocialUrl,
+  telegram_url: optionalSocialUrl,
   niche: z.string().trim().min(2).max(120),
   instagram_followers: optionalNumber,
   youtube_subscribers: optionalNumber,

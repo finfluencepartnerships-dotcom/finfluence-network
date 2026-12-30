@@ -18,7 +18,13 @@ export async function POST(req: Request) {
 
   try {
     const supabase = supabaseAdmin();
-    const { data, error } = await supabase.from("creator_applications").insert(parsed.data).select("id").single();
+    const application = {
+      ...parsed.data,
+      instagram_url: parsed.data.instagram_url || null,
+      youtube_url: parsed.data.youtube_url || null,
+      telegram_url: parsed.data.telegram_url || null,
+    };
+    const { data, error } = await supabase.from("creator_applications").insert(application).select("id").single();
     if (error) throw error;
     await sendNotification(
       "New creator application — Finfluence Network",

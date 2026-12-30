@@ -19,8 +19,8 @@ export default function InquiryForm({ kind }: Props) {
     ["budget", "Estimated campaign budget", "text", false], ["details", "Additional details", "textarea", false],
   ] : isCreator ? [
     ["full_name", "Full name", "text", true], ["email", "Email address", "email", true],
-    ["phone", "WhatsApp number", "tel", true], ["instagram_url", "Instagram profile URL", "url", false],
-    ["youtube_url", "YouTube channel URL", "url", false], ["telegram_url", "Telegram channel URL", "url", false],
+    ["phone", "WhatsApp number", "tel", true], ["instagram_url", "Instagram Profile URL (Optional)", "url", false],
+    ["youtube_url", "YouTube Channel URL (Optional)", "url", false], ["telegram_url", "Telegram Channel URL (Optional)", "url", false],
     ["niche", "Primary niche", "text", true], ["instagram_followers", "Instagram followers", "number", false],
     ["youtube_subscribers", "YouTube subscribers", "number", false], ["telegram_members", "Telegram members", "number", false],
     ["audience_location", "Audience location", "text", false], ["languages", "Languages", "text", false],
